@@ -1,6 +1,7 @@
 package com.seha.books.controller;
 
 import com.seha.books.entity.Book;
+import com.seha.books.request.BookRequest;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -36,41 +37,44 @@ public class BookController {
     }
 
 
-    @GetMapping("/{title}")
-    public Book getBookByTitle(@PathVariable String title){
+    @GetMapping("/{id}")
+    public Book getBookById(@PathVariable long id){
         return books.stream()
-                .filter(book -> book.getTitle().equalsIgnoreCase(title))
+                .filter(book -> book.getId() == id)
                 .findFirst()
                 .orElse(null);
     }
 
     @PostMapping
-    public void createBook(@RequestBody Book newBook){
+    public void createBook(@RequestBody BookRequest newBookRequest){
 
-        boolean isBookNotMatched = books.stream()
-                                        .noneMatch(book -> book.getTitle().equalsIgnoreCase(newBook.getTitle()));
+        long id = books.isEmpty() ? 1 : books.getLast().getId() + 1;
 
-        if (isBookNotMatched){
-            books.add(newBook);
-        }
+        Book newBook = convertToBook(id, newBookRequest);
 
-        //System.out.println(books);
+        books.add(newBook);
     }
 
-    @PutMapping("/{title}")
-    public void updateBook(@PathVariable String title, @RequestBody Book updatedBook){
+    @PutMapping("/{id}")
+    public void updateBook(@PathVariable long id, @RequestBody Book updatedBook){
 
         for (int i = 0; i < books.size(); i++) {
-            if (books.get(i).getTitle().equalsIgnoreCase(title)){
+            if (books.get(i).getId() == id){
                 books.set(i, updatedBook);
                 return;
             }
         }
     }
 
-    @DeleteMapping("/{title}")
-    public void updateBook(@PathVariable String title){
-        books.removeIf(book -> book.getTitle().equalsIgnoreCase(title));
+    @DeleteMapping("/{id}")
+    public void updateBook(@PathVariable long id){
+        books.removeIf(book -> book.getId() == id);
+    }
+
+    private Book convertToBook(long id, BookRequest newBookRequest){
+
+        return new Book(id, newBookRequest.getTitle(), newBookRequest.getAuthor(),
+                newBookRequest.getCategory(),newBookRequest.getRating());
     }
 
 }
