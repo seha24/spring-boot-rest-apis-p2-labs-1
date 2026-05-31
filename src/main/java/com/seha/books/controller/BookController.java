@@ -18,12 +18,12 @@ public class BookController {
 
     private void initialiseBooks(){
         books.addAll(List.of(
-                new Book("title one","author one","science"),
-                new Book("title two","author two","science"),
-                new Book("title three","author three","history"),
-                new Book("title four","author four","math"),
-                new Book("title five","author five","math"),
-                new Book("title six","author six","math")
+                new Book(1, "java bootcamp","Edward Newgate","computer Science",5),
+                new Book(2, "spring boot 4","Marshall teach","computer Science",5),
+                new Book(3, "calculus","William Kidd","Math",5),
+                new Book(4, "how earth works","Thomas Cavendish","science",2),
+                new Book(5, "a pirate's treasure ","Henry Avery","history",3),
+                new Book(6, "algebra","John Doe","Math",1)
         ));
     }
 

@@ -4,19 +4,30 @@ package com.seha.books.entity;
 
 public class Book {
 
+    private long id;
     private String title;
     private String author;
     private String category;
+    private int rating;
 
     public Book() {
     }
 
-    public Book(String title, String author, String category) {
+    public Book(long id, String title, String author, String category, int rating) {
+        this.id = id;
         this.title = title;
         this.author = author;
         this.category = category;
+        this.rating = rating;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getTitle() {
         return title;
@@ -42,12 +53,22 @@ public class Book {
         this.category = category;
     }
 
+    public int getRating() {
+        return rating;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
     @Override
     public String toString() {
         return "Book{" +
-                "title='" + title + '\'' +
+                "id=" + id +
+                ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 ", category='" + category + '\'' +
+                ", rating=" + rating +
                 '}';
     }
 }
