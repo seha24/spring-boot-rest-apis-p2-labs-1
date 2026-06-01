@@ -3,6 +3,7 @@ package com.seha.books.controller;
 import com.seha.books.entity.Book;
 import com.seha.books.request.BookRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -38,7 +39,8 @@ public class BookController {
     @Operation(summary = "Get all books", description = "retrieve all available books")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping()
-    public List<Book> getBooks(@RequestParam(required = false) String category){
+    public List<Book> getBooks(@Parameter(description = "optional query parameter")
+                                   @RequestParam(required = false) String category){
 
         return  category == null ? books : books.stream()
                                            .filter(book -> book.getCategory().equalsIgnoreCase(category))
@@ -48,7 +50,8 @@ public class BookController {
     @Operation(summary = "Get a book by id", description = "retrieve a specific book by id")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/{id}")
-    public Book getBookById(@PathVariable @Min(value = 1) long id){
+    public Book getBookById(@Parameter(description = "id of the book must be retrieved")
+                                @PathVariable @Min(value = 1) long id){
         return books.stream()
                 .filter(book -> book.getId() == id)
                 .findFirst()
@@ -70,7 +73,8 @@ public class BookController {
     @Operation(summary = "Update a book by id", description = "update the details of an existing book")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PutMapping("/{id}")
-    public void updateBook(@PathVariable @Min(value = 1) long id,
+    public void updateBook(@Parameter(description = "id of the book to update must be retrieved")
+                               @PathVariable @Min(value = 1) long id,
                            @Valid @RequestBody BookRequest newBookRequest)
     {
         for (int i = 0; i < books.size(); i++) {
@@ -85,7 +89,9 @@ public class BookController {
     @Operation(summary = "Delete a book by id", description = "remove a book")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public void deleteBook(@PathVariable @Min(value = 1) long id){
+    public void deleteBook(@Parameter(description = "id of the book to delete must be retrieved")
+                               @PathVariable @Min(value = 1) long id)
+    {
         books.removeIf(book -> book.getId() == id);
     }
 
