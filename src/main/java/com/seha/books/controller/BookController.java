@@ -1,6 +1,8 @@
 package com.seha.books.controller;
 
 import com.seha.books.entity.Book;
+import com.seha.books.exception.BookErrorResponse;
+import com.seha.books.exception.BookNotFoundException;
 import com.seha.books.request.BookRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -8,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -55,7 +58,7 @@ public class BookController {
         return books.stream()
                 .filter(book -> book.getId() == id)
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(()-> new BookNotFoundException("Book not found! - " + id));
     }
 
     @Operation(summary = "Create a new book", description = "add a new book")
@@ -99,6 +102,18 @@ public class BookController {
 
         return new Book(id, newBookRequest.getTitle(), newBookRequest.getAuthor(),
                 newBookRequest.getCategory(),newBookRequest.getRating());
+    }
+
+
+    @ExceptionHandler
+    public ResponseEntity<BookErrorResponse> handleException(BookNotFoundException e){
+        BookErrorResponse bookErrorResponse1 = new BookErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                e.getMessage(),
+                System.currentTimeMillis()
+        );
+
+        return new ResponseEntity<>(bookErrorResponse1,HttpStatus.NOT_FOUND);
     }
 
 }
