@@ -2,6 +2,8 @@ package com.seha.books.controller;
 
 import com.seha.books.entity.Book;
 import com.seha.books.request.BookRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
@@ -10,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
+@Tag(name = "Books Rest API endpoints", description = "operation related to Books")
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
@@ -31,6 +35,7 @@ public class BookController {
         ));
     }
 
+    @Operation(summary = "Get all books", description = "retrieve all available books")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping()
     public List<Book> getBooks(@RequestParam(required = false) String category){
@@ -40,6 +45,7 @@ public class BookController {
                                            .toList();
     }
 
+    @Operation(summary = "Get a book by id", description = "retrieve a specific book by id")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/{id}")
     public Book getBookById(@PathVariable @Min(value = 1) long id){
@@ -49,6 +55,7 @@ public class BookController {
                 .orElse(null);
     }
 
+    @Operation(summary = "Create a new book", description = "add a new book")
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public void createBook(@Valid @RequestBody BookRequest newBookRequest){
@@ -60,6 +67,7 @@ public class BookController {
         books.add(newBook);
     }
 
+    @Operation(summary = "Update a book by id", description = "update the details of an existing book")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PutMapping("/{id}")
     public void updateBook(@PathVariable @Min(value = 1) long id,
@@ -74,6 +82,7 @@ public class BookController {
         }
     }
 
+    @Operation(summary = "Delete a book by id", description = "remove a book")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteBook(@PathVariable @Min(value = 1) long id){
