@@ -76,7 +76,7 @@ public class BookController {
     @Operation(summary = "Update a book by id", description = "update the details of an existing book")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PutMapping("/{id}")
-    public void updateBook(@Parameter(description = "id of the book to update must be retrieved")
+    public Book updateBook(@Parameter(description = "id of the book to update must be retrieved")
                                @PathVariable @Min(value = 1) long id,
                            @Valid @RequestBody BookRequest newBookRequest)
     {
@@ -84,9 +84,11 @@ public class BookController {
             if (books.get(i).getId() == id){
                 Book updatedBook = convertToBook(id, newBookRequest);
                 books.set(i, updatedBook);
-                return;
+                return updatedBook;
             }
         }
+
+        throw new BookNotFoundException("Book not found! - " + id);
     }
 
     @Operation(summary = "Delete a book by id", description = "remove a book")
@@ -95,6 +97,11 @@ public class BookController {
     public void deleteBook(@Parameter(description = "id of the book to delete must be retrieved")
                                @PathVariable @Min(value = 1) long id)
     {
+        books.stream()
+                .filter(book -> book.getId() == id)
+                .findFirst()
+                .orElseThrow(()-> new BookNotFoundException("Book not found! - " + id));
+
         books.removeIf(book -> book.getId() == id);
     }
 
