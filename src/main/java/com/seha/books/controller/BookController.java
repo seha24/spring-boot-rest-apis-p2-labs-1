@@ -56,10 +56,11 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public void updateBook(@PathVariable long id, @RequestBody Book updatedBook){
+    public void updateBook(@PathVariable long id, @RequestBody BookRequest newBookRequest){
 
         for (int i = 0; i < books.size(); i++) {
             if (books.get(i).getId() == id){
+                Book updatedBook = convertToBook(id, newBookRequest);
                 books.set(i, updatedBook);
                 return;
             }
