@@ -123,5 +123,18 @@ public class BookController {
         return new ResponseEntity<>(bookErrorResponse1,HttpStatus.NOT_FOUND);
     }
 
+
+    @ExceptionHandler
+    public ResponseEntity<BookErrorResponse> handleException(Exception e){
+        BookErrorResponse bookErrorResponse1 = new BookErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                //e.getMessage(),
+                "invalid request!",
+                System.currentTimeMillis()
+        );
+
+        return new ResponseEntity<>(bookErrorResponse1,HttpStatus.BAD_REQUEST);
+    }
+
 }
 
