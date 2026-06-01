@@ -2,6 +2,7 @@ package com.seha.books.controller;
 
 import com.seha.books.entity.Book;
 import com.seha.books.request.BookRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,7 +48,7 @@ public class BookController {
     }
 
     @PostMapping
-    public void createBook(@RequestBody BookRequest newBookRequest){
+    public void createBook(@Valid @RequestBody BookRequest newBookRequest){
 
         long id = books.isEmpty() ? 1 : books.getLast().getId() + 1;
 
@@ -57,8 +58,9 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public void updateBook(@PathVariable @Min(value = 1) long id, @RequestBody BookRequest newBookRequest){
-
+    public void updateBook(@PathVariable @Min(value = 1) long id,
+                           @Valid @RequestBody BookRequest newBookRequest)
+    {
         for (int i = 0; i < books.size(); i++) {
             if (books.get(i).getId() == id){
                 Book updatedBook = convertToBook(id, newBookRequest);

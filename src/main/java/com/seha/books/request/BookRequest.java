@@ -1,10 +1,22 @@
 package com.seha.books.request;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
+
 public class BookRequest {
 
+    @Size(min = 3, max = 30, message = "title is between 3 and 30 characters")
     private String title;
+
+    @Size(min = 3, max = 30, message = "author is between 3 and 30 characters")
     private String author;
+
+    @Size(min = 3, max = 30, message = "category is between 3 and 30 characters")
     private String category;
+
+    @Max(value = 5, message = "rating is between 1 and 5")
+    @Min(value = 1, message = "rating is between 1 and 5")
     private int rating;
 
 
