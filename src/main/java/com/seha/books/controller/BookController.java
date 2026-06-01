@@ -4,6 +4,7 @@ import com.seha.books.entity.Book;
 import com.seha.books.request.BookRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ public class BookController {
         ));
     }
 
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping()
     public List<Book> getBooks(@RequestParam(required = false) String category){
 
@@ -38,7 +40,7 @@ public class BookController {
                                            .toList();
     }
 
-
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/{id}")
     public Book getBookById(@PathVariable @Min(value = 1) long id){
         return books.stream()
@@ -47,6 +49,7 @@ public class BookController {
                 .orElse(null);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public void createBook(@Valid @RequestBody BookRequest newBookRequest){
 
@@ -57,6 +60,7 @@ public class BookController {
         books.add(newBook);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @PutMapping("/{id}")
     public void updateBook(@PathVariable @Min(value = 1) long id,
                            @Valid @RequestBody BookRequest newBookRequest)
@@ -70,8 +74,9 @@ public class BookController {
         }
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public void updateBook(@PathVariable @Min(value = 1) long id){
+    public void deleteBook(@PathVariable @Min(value = 1) long id){
         books.removeIf(book -> book.getId() == id);
     }
 
